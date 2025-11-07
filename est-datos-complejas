@@ -1,0 +1,251 @@
+# Punto 1
+
+# Diccionario inicial
+precios_frutas = {
+    'Banana': 1200,
+    'Ananá': 2500,
+    'Melón': 3000,
+    'Uva': 1450
+}
+
+# Agregamos las nuevas frutas con sus precios
+precios_frutas['Naranja'] = 1200
+precios_frutas['Manzana'] = 1500
+precios_frutas['Pera'] = 2300
+
+# Mostramos el diccionario actualizado
+print("Diccionario actualizado de precios de frutas:")
+print(precios_frutas)
+--------------------------------------------------------------------------
+# Punto 2
+# Actualizar los precios de algunas frutas
+
+# Diccionario original (del punto anterior)
+precios_frutas = {
+    'Banana': 1200,
+    'Ananá': 2500,
+    'Melón': 3000,
+    'Uva': 1450,
+    'Naranja': 1200,
+    'Manzana': 1500,
+    'Pera': 2300
+}
+
+# Actualizamos los precios indicados
+precios_frutas['Banana'] = 1330
+precios_frutas['Manzana'] = 1700
+precios_frutas['Melón'] = 2800
+
+# Mostramos el diccionario actualizado
+print("Diccionario con los precios actualizados:")
+print(precios_frutas)
+--------------------------------------------------------------------------
+# Punto 3
+# Crear una lista con las frutas (sin precios)
+
+# Diccionario resultante del punto anterior
+precios_frutas = {
+    'Banana': 1330,
+    'Ananá': 2500,
+    'Melón': 2800,
+    'Uva': 1450,
+    'Naranja': 1200,
+    'Manzana': 1700,
+    'Pera': 2300
+}
+
+# Creamos una lista con solo las frutas (las claves del diccionario)
+lista_frutas = list(precios_frutas.keys())
+
+# Mostramos la lista resultante
+print("Lista de frutas:")
+print(lista_frutas)
+--------------------------------------------------------------------------
+# Punto 4
+# Programa para almacenar y consultar números telefónicos
+
+# Creamos un diccionario vacío
+contactos = {}
+
+# Cargamos 5 contactos con sus números
+for i in range(5):
+    nombre = input(f"Ingrese el nombre del contacto {i+1}: ")
+    numero = input(f"Ingrese el número telefónico de {nombre}: ")
+    contactos[nombre] = numero
+
+print("\n--- Contactos cargados correctamente ---")
+print(contactos)
+
+# Consultamos un número
+nombre_buscar = input("\nIngrese el nombre del contacto que desea consultar: ")
+
+if nombre_buscar in contactos:
+    print(f"El número de {nombre_buscar} es: {contactos[nombre_buscar]}")
+else:
+    print("El contacto no existe en la agenda.")
+--------------------------------------------------------------------------
+# Punto 5
+# Contar palabras y mostrar las únicas usando set y diccionario
+
+# Pedimos una frase al usuario
+frase = input("Ingrese una frase: ")
+
+# Dividimos la frase en palabras (lista)
+palabras = frase.split()
+
+# Creamos un conjunto (set) con las palabras únicas
+palabras_unicas = set(palabras)
+
+# Creamos un diccionario para contar cuántas veces aparece cada palabra
+recuento = {}
+
+for palabra in palabras:
+    if palabra in recuento:
+        recuento[palabra] += 1
+    else:
+        recuento[palabra] = 1
+
+# Mostramos los resultados
+print("\nPalabras únicas:", palabras_unicas)
+print("Recuento:", recuento)
+--------------------------------------------------------------------------
+# Punto 6
+# Cargar 3 alumnos con sus 3 notas y mostrar su promedio
+
+# Creamos un diccionario vacío para guardar los alumnos
+alumnos = {}
+
+# Ingresamos los datos de 3 alumnos
+for i in range(3):
+    nombre = input(f"Ingrese el nombre del alumno {i+1}: ")
+    
+    # Ingresamos tres notas y las convertimos a enteros
+    nota1 = int(input(f"Ingrese la primera nota de {nombre}: "))
+    nota2 = int(input(f"Ingrese la segunda nota de {nombre}: "))
+    nota3 = int(input(f"Ingrese la tercera nota de {nombre}: "))
+    
+    # Guardamos las notas en una tupla y la asociamos al nombre del alumno
+    alumnos[nombre] = (nota1, nota2, nota3)
+
+print("\n--- Promedio de cada alumno ---")
+
+# Calculamos y mostramos el promedio de cada uno
+for nombre, notas in alumnos.items():
+    promedio = sum(notas) / len(notas)
+    print(f"{nombre}: promedio = {promedio:.2f}")
+--------------------------------------------------------------------------
+# Punto 7
+# Trabajando con conjuntos (sets) de estudiantes
+
+# Creamos los dos sets de ejemplo
+parcial1 = {"Ana", "Luis", "María", "Carlos", "Sofía"}
+parcial2 = {"Luis", "Sofía", "Martín", "Pedro", "María"}
+
+# Estudiantes que aprobaron ambos parciales (intersección)
+ambos = parcial1 & parcial2
+
+# Estudiantes que aprobaron solo uno de los dos (diferencia simétrica)
+solo_uno = parcial1 ^ parcial2
+
+# Estudiantes que aprobaron al menos un parcial (unión)
+al_menos_uno = parcial1 | parcial2
+
+# Mostramos los resultados
+print("Estudiantes que aprobaron ambos parciales:", ambos)
+print("Estudiantes que aprobaron solo uno:", solo_uno)
+print("Estudiantes que aprobaron al menos un parcial:", al_menos_uno)
+--------------------------------------------------------------------------
+# Punto 8
+# Sistema simple de gestión de stock
+
+# Diccionario inicial con productos y sus cantidades
+stock = {
+    "Manzanas": 10,
+    "Bananas": 15,
+    "Peras": 8,
+    "Naranjas": 12
+}
+
+print("--- Sistema de gestión de stock ---")
+print(stock)
+
+# Pedimos al usuario el producto que quiere consultar
+producto = input("\nIngrese el nombre del producto que desea consultar: ")
+
+if producto in stock:
+    print(f"El producto '{producto}' tiene {stock[producto]} unidades en stock.")
+    
+    # Preguntamos si quiere agregar más unidades
+    opcion = input("¿Desea agregar unidades a este producto? (s/n): ").lower()
+    if opcion == "s":
+        cantidad = int(input("¿Cuántas unidades desea agregar?: "))
+        stock[producto] += cantidad
+        print(f"Stock actualizado: {producto} ahora tiene {stock[producto]} unidades.")
+    else:
+        print("No se realizaron cambios.")
+else:
+    print(f"El producto '{producto}' no existe en el stock.")
+    # Si no existe, damos opción de agregarlo
+    opcion = input("¿Desea agregarlo como nuevo producto? (s/n): ").lower()
+    if opcion == "s":
+        cantidad = int(input("Ingrese la cantidad inicial: "))
+        stock[producto] = cantidad
+        print(f"Producto '{producto}' agregado con {cantidad} unidades.")
+    else:
+        print("No se agregó el producto.")
+
+# Mostramos el stock final actualizado
+print("\n--- Stock final ---")
+print(stock)
+--------------------------------------------------------------------------
+# Punto 9
+# Agenda con tuplas (día, hora) como claves y eventos como valores
+
+# Creamos una agenda inicial con algunos eventos
+agenda = {
+    ("lunes", "10:00"): "Reunión de equipo",
+    ("martes", "15:00"): "Clase de inglés",
+    ("miércoles", "09:30"): "Consulta médica"
+}
+
+print("--- Agenda semanal ---")
+for clave, evento in agenda.items():
+    print(f"{clave[0].capitalize()} a las {clave[1]} -> {evento}")
+
+# Permitir al usuario agregar un nuevo evento
+dia = input("\nIngrese el día del nuevo evento: ").lower()
+hora = input("Ingrese la hora del nuevo evento (formato HH:MM): ")
+evento = input("Ingrese la descripción del evento: ")
+
+# Usamos una tupla (día, hora) como clave
+agenda[(dia, hora)] = evento
+
+print("\n--- Evento agregado correctamente ---")
+print(f"{dia.capitalize()} a las {hora} -> {evento}")
+
+# Mostrar la agenda completa actualizada
+print("\n--- Agenda actualizada ---")
+for clave, evento in agenda.items():
+    print(f"{clave[0].capitalize()} a las {clave[1]} -> {evento}")
+--------------------------------------------------------------------------
+# Punto 10
+# Invertir un diccionario de países y capitales
+
+# Diccionario original
+paises = {
+    "Argentina": "Buenos Aires",
+    "Chile": "Santiago",
+    "Uruguay": "Montevideo",
+    "Brasil": "Brasilia",
+    "Paraguay": "Asunción"
+}
+
+print("--- Diccionario original ---")
+print(paises)
+
+# Crear un nuevo diccionario con claves y valores invertidos
+invertido = {capital: pais for pais, capital in paises.items()}
+
+print("\n--- Diccionario invertido ---")
+print(invertido)
+
